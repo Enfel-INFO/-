@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Boutique</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" type="text/css" media="screen" href="style1.css" />
+    <script src="main.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="nav">
+        <img src="logo.png" class="logo" />
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <ul>
+          <li><a href="page_fr2.html"> 🛒 Panier</a></li>
+          <li><a href="page2.html"  class="about-center"><img src="me.png" class="photo" /> Sur moi</a></li>
+
+          <li class="lang-menu">
+            <a href="#">🌐 Langue</a>
+            <ul class="dropdown">
+              <li>
+                <a href="page_ar1.html" onclick="changeLanguage('ar')"
+                  >العربية</a>
+              </li>
+              <li>
+                <a href="page1.html" onclick="changeLanguage('en')"
+                  >English</a>
+              </li>
+              <li>
+                <a href="page_fr1.html" onclick="changeLanguage('fr')"
+                  >Français</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+   <div class="tax">
+  <section>
+    <h1>📋 Liste des Produits</h1>
+    
+    <div class="slider-container">
+      <div id="products"></div>
+
+      <!-- Flèches -->
+      <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+      <a class="next" onclick="plusSlides(1)">&#10095;</a>
+    </div>
+  </section>
+</div>
+
+<script>
+  const STORAGE_PRODUCTS = "Product";
+  const STORAGE_CART = "Cart";
+
+  const productsContainer = document.getElementById("products");
+  const products = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS)) || [];
+
+  // Création des diapositives pour les produits
+  products.forEach((p, index) => {
+    const div = document.createElement("div");
+    div.className = "mySlides";
+    div.innerHTML = `
+      <div class="product">
+        <img src="${p.image}" alt="${p.name}">
+        <h3 style="font-size: 40px;">${p.name}</h3>
+        <p style="font-size: 20px;">${p.desc}</p>
+        <p style="font-size: 18px;">💰 Prix : <strong>${p.price || 100}</strong> DA</p>
+        <input type="number" id="qty-${index}" value="1" min="1">
+        <button onclick="addToCart(${index})">➕ Ajouter au panier</button>
+      </div>
+    `;
+    productsContainer.appendChild(div);
+  });
+
+  // Slider
+  let slideIndex = 1;
+  showSlides(slideIndex);
+
+  function plusSlides(n) {
+    showSlides(slideIndex += n);
+  }
+
+  function showSlides(n) {
+    const slides = document.getElementsByClassName("mySlides");
+    const prev = document.querySelector(".prev");
+    const next = document.querySelector(".next");
+
+    if (slides.length === 0) return;
+
+    if (n > slides.length) slideIndex = slides.length;
+    if (n < 1) slideIndex = 1;
+
+    for (let s of slides) s.style.display = "none";
+    slides[slideIndex - 1].style.display = "block";
+
+    // 👇 Cacher les flèches selon la position
+    if (slideIndex === 1) {
+      prev.style.display = "none";
+    } else {
+      prev.style.display = "block";
+    }
+
+    if (slideIndex === slides.length) {
+      next.style.display = "none";
+    } else {
+      next.style.display = "block";
+    }
+
+    // Si un seul produit → cacher les deux flèches
+    if (slides.length === 1) {
+      prev.style.display = "none";
+      next.style.display = "none";
+    }
+  }
+
+  // Fonction d'ajout au panier
+  function addToCart(index) {
+    const qty = document.getElementById("qty-" + index).value;
+    const product = products[index];
+    let cart = JSON.parse(localStorage.getItem(STORAGE_CART)) || [];
+
+    cart.push({
+      name: product.name,
+      price: product.price || 100,
+      qty: parseInt(qty),
+    });
+
+    localStorage.setItem(STORAGE_CART, JSON.stringify(cart));
+    showToast("✅ Le produit a été ajouté au panier");
+  }
+
+  // Message temporaire (modifiable selon ton design)
+  function showToast(msg) {
+    alert(msg);
+  }
+</script>
+
+  </body>
+</html>

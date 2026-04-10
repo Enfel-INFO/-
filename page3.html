@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>لوحة التحكم</title>
+  <link rel="stylesheet" href="style1.css">
+  <!-- مكتبة jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <!-- شريط التنقل -->
+  <div class="container">
+    <nav class="nav">
+      <h1>📦 لوحة التحكم للمنتجات</h1>
+      <ul>
+        <li><a href="page1.html"> 🏠 العودة إلى المتجر</a></li>
+        <li class="lang-menu">
+          <a href="#">🌐 اللغة</a>
+          <ul class="dropdown">
+            <li><a href="page_ar3.html">العربية</a></li>
+            <li><a href="page3.html">English</a></li>
+            <li><a href="page_fr3.html">Français</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <!-- إضافة منتج جديد -->
+    <section>
+      <h2>➕ إضافة منتج جديد</h2>
+      <input id="name" placeholder="اسم المنتج">
+      <input id="desc" placeholder="وصف المنتج">
+      <input id="image" placeholder="رابط صورة المنتج">
+      <input id="price" placeholder="السعر (د.ج)">
+      <button onclick="addProduct()">إضافة</button>
+    </section>
+
+    <!-- عرض قائمة المنتجات -->
+    <section>
+      <h2>📋 المنتجات المضافة</h2>
+      <div id="product-list"></div>
+    </section>
+
+    <!-- عرض الطلبات -->
+    <section>
+      <h2>📨 الطلبات</h2>
+      <div id="orders"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_PRODUCTS = "Product"; 
+    const STORAGE_ORDERS   = "Order";   
+
+    // 🟢 إضافة منتج جديد
+    function addProduct() {
+      let name  = document.getElementById("name").value;
+      let desc  = document.getElementById("desc").value;
+      let image = document.getElementById("image").value;
+      let price = parseInt(document.getElementById("price").value) || 100;
+
+      let products = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS)) || [];
+      products.push({ name, desc, image, price });
+
+      localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+      renderProducts();
+    }
+
+    const productList = document.getElementById("product-list");
+    function renderProducts() {
+      productList.innerHTML = "";
+      let products = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS)) || [];
+      products.forEach((p, index) => {
+        productList.innerHTML += `
+          <div class="product">
+            <p>✅ ${p.name} — ${p.price} د.ج</p>
+            <button onclick="deleteProduct(${index})">❌ حذف المنتج</button>
+          </div>
+        `;
+      });
+    }
+
+    function deleteProduct(index) {
+      if (confirm("⚠️ هل أنت متأكد من أنك تريد حذف هذا المنتج؟")) {
+        let products = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS)) || [];
+        products.splice(index, 1);
+        localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+        renderProducts();
+      }
+    }
+
+    const orderList = document.getElementById("orders");
+    let orders = JSON.parse(localStorage.getItem(STORAGE_ORDERS)) || [];
+
+    function renderOrders() {
+      orderList.innerHTML = "";
+      orders.forEach((o, index) => {
+        let itemsHtml = o.items.map(i => `<li>${i.name} — ${i.qty} × ${i.price} د.ج</li>`).join("");
+        let total = o.items.reduce((sum, i) => sum + i.price * i.qty, 0);
+        orderList.innerHTML += `
+          <div class="product">
+            <h3>👤 ${o.buyer.name}</h3>
+            <p>📞 ${o.buyer.phone}</p>
+            <p>📍 ${o.buyer.address}</p>
+            <ul>${itemsHtml}</ul>
+            <p>💵 المجموع: ${total} د.ج</p>
+            <p>🕒 ${o.date}</p>
+            <button onclick="deleteOrder(${index})">❌ حذف الطلب</button>
+            <button onclick="exportOrderToPDF(${index})">📄 تنزيل PDF</button>
+          </div>
+        `;
+      });
+    }
+
+    function deleteOrder(index) {
+      orders.splice(index, 1);
+      localStorage.setItem(STORAGE_ORDERS, JSON.stringify(orders));
+      renderOrders();
+    }
+
+    renderProducts();
+    renderOrders();
+
+    // 🟢 تصدير الطلب PDF بالعربية
+    function exportOrderToPDF(index) {
+      const { jsPDF } = window.jspdf;
+      const order = orders[index];
+      const doc = new jsPDF();
+
+      // 1️⃣ إضافة الخط العربي Amiri
+
+      doc.setFont("Amiri");
+
+      doc.setFontSize(18);
+      doc.text("مزرعة كرام البيولوجية", 105, 20, { align: "center" });
+
+      let y = 40;
+      doc.setFontSize(14);
+      doc.text("🧾 تفاصيل الطلب", 10, y); y += 8;
+      doc.text("👤 الاسم: " + order.buyer.name, 10, y); y += 8;
+      doc.text("📞 الهاتف: " + order.buyer.phone, 10, y); y += 8;
+      doc.text("📍 العنوان: " + order.buyer.address, 10, y); y += 8;
+      doc.text("🕒 التاريخ: " + order.date, 10, y); y += 12;
+
+      doc.text("📋 المنتجات:", 10, y); y += 8;
+      order.items.forEach((item, i) => {
+        doc.text(
+          `${i + 1}. ${item.name} — ${item.qty} × ${item.price} د.ج = ${item.qty * item.price} د.ج`,
+          10,
+          y
+        );
+        y += 8;
+      });
+
+      let total = order.items.reduce((sum, i) => sum + i.price * i.qty, 0);
+      y += 10;
+      doc.setFontSize(16);
+      doc.text("💵 المجموع: " + total + " د.ج", 10, y);
+
+      doc.save(`order_${index + 1}.pdf`);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>My Page </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" media="screen" href="page1.css" />
+    <style>
+      html {
+         scroll-padding-top: 80px;
+        scroll-behavior: smooth; /* هذا يجعل التمرير سلس بدون جافاسكريبت */
+      }
+    </style>
+    <script src="page1.js" defer></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <nav class="nav">
+       <img src="logo.png" class="logo" />
+       <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+  <li class="lang-menu">
+           <a href="#">🌐 language</a>
+    <ul class="dropdown">
+      <li><a href="page_ar.html" onclick="changeLanguage('ar')">العربية</a></li>
+      <li><a href="pageParson.html" onclick="changeLanguage('en')">English</a></li>
+      <li><a href="page_fr.html" onclick="changeLanguage('fr')">Français</a></li>
+    </ul>
+  </li>
+
+        </ul>
+      </nav>
+    </div>
+
+    <!-- قسم Home -->
+    <div class="content" id="home">
+      <div class="text">
+        <p>My name is</p>
+        <h1 class="typewriter">Abderrazak <span>KIRAM</span></h1>
+        <h4>I specialize in biological sciences.</h4>
+        <br />
+        <div class="sociel">
+          <a href="https://www.facebook.com/biofarmalkiram" target="_blank"><img src="fac.png" class="photo" /></a>
+          <a href="https://www.instagram.com/biofarmalkiram"target="_blank"><img src="insta.png" class="photo" /></a>
+          <a href="https://www.youtube.com/@biofarmalkiram"target="_blank"><img src="youtb.png" class="photo" /></a>
+          <a href="page1.html"target="_blank"><img src="store.png" class="photo" /></a>
+          
+          
+        </div>
+      </div>
+      <div class="img"><img src="prof.jpg" /></div>
+    </div>
+
+    <!-- قسم About -->
+    <div class="about" id="about">
+  <div class="img"><img src="pro.jpg" /></div>
+  <div class="me">
+    <h2>About <span>Me</span></h2>
+    <ul>
+      <li><i class="fas fa-map-marker-alt"></i> Academic and professional from Biskra, Algeria.</li>
+      <li><i class="fas fa-briefcase"></i> President of the Professional Association for Aquaculture - Ziban - Biskra (APWAZ), and Assistant Professor at the University of El Oued.</li>
+      <li><i class="fas fa-history"></i> Former Chief Inspector of Quality and Fraud Control at the Directorate of Trade in El Oued.</li>
+      <li><i class="fas fa-graduation-cap"></i> Studied Biotechnology at Abdelhamid Ibn Badis University (Mostaganem) and Mohamed Khider University (Biskra).</li>
+      <li><i class="fas fa-chalkboard-teacher"></i> Additional training in quality control and agri-food industry management.</li>
+      <li><i class="fas fa-school"></i> Completed secondary education at Larbi Ben M’hidi High School in Biskra.</li>
+      <li><i class="fas fa-flask"></i> Expertise in biotechnology, quality control, fraud prevention, and aquaculture.</li>
+      <li><i class="fas fa-seedling"></i> Owner and manager of Al-Kiram Biological Farm, the largest producer of organic spirulina in Algeria and North Africa.</li>
+    </ul>
+  </div>
+</div>
+
+    <!-- قسم Skills -->
+   <div class="skill" id="skills">
+  <h1 class="centertext"><span>His </span>Certificates</h1>
+  <div class="box">
+
+    <div class="cart cart-1">
+      <img src="study.png" class="photo" />
+      <h5>Baccalaureate Degree</h5>
+      <div class="par">
+        <pre>
+Obtained in Biskra, Algeria
+        </pre>
+      </div>
+    </div>
+
+    <div class="cart cart-2">
+      <img src="bac.png" class="photo" />
+      <h5>Engineer in Biology</h5>
+      <div class="par">
+        <pre>
+Mohamed Kheider University – Biskra
+        </pre>
+      </div>
+    </div>
+
+    <div class="cart cart-3">
+      <img src="boi.png" class="photo" />
+      <h5>Biotechnology Certificate</h5>
+      <div class="par">
+        <pre>
+Abdelhamid Ben Badis University – Mostaganem
+        </pre>
+      </div>
+    </div>
+
+    <div class="cart cart-4">
+      <img src="dip.png" class="photo" />
+      <h5>Quality Control & Analysis</h5>
+      <div class="par">
+        <pre>
+
+Mohamed Kheider University – Biskra
+        </pre>
+      </div>
+    </div>
+
+    <div class="cart cart-5">
+      <img src="ok.png" class="photo" />
+      <h5>Agro-Food Industry Control</h5>
+      <div class="par">
+        <pre>
+
+INSFP – Biskra
+        </pre>
+      </div>
+    </div>
+
+    <div class="cart cart-6">
+      <img src="one.png" class="photo" />
+      <h5>FAO Award 2024</h5>
+      <div class="par">
+        <pre>
+1st Prize – Sustainable Aquaculture Project  
+FAO – Mediterranean Region
+        </pre>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+    <!-- قسم Portfolio -->
+    <section class="portfolio-section" id="portfolio">
+      <h2 class="portfolio-title">Portfo<span>lio</span></h2>
+      <p class="portfolio-subtitle">My Last Projects :</p>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-item" ><img  src="1.jpg" class="zoomable" alt="Project 1" /></div>
+        <div class="portfolio-item"><img  src="2.jpg"class="zoomable" alt="Project 2" /></div>
+        <div class="portfolio-item"><img src="3.jpg"class="zoomable" alt="Project 3" /></div>
+        <div class="portfolio-item"><img src="4.jpg" class="zoomable"alt="Project 4" /></div>
+       
+
+        
+    
+      </div>
+      </section>ََ
+       <!-- قسم Contact Us -->
+    <footer class="contact-section" id="contact">
+      <div class="contain">
+        <h2>📬 Contact<span> Us</span></h2>
+
+        <div class="contact-info">
+          <p>📞Phone: +213 5 42 90 38 31</p>
+          <p>✉️ Email: biofarm.alkiram@gmail.com</p>
+          <div class="social-links">
+            <a href="https://www.facebook.com/biofarmalkiram" target="_blank">🌐 Facebook</a>
+            <a href="https://www.instagram.com/biofarmalkiram" target="_blank">📸 Instagram</a>
+          </div>
+        </div>
+      </div>
+      <section id="location">
+  <h2 style="text-align:center; color:#9b793f;">Our location on the map</h2>
+  <div style="max-width: 800px; margin: auto;">
+    <iframe
+       src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d643363.6331077331!2d5.2558567!3d34.979194!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12f502e2c3d96ff5%3A0xb0f9851022606587!2sEl%20Outaya!5e0!3m2!1sen!2sdz!4v1722343068417!5m2!1sen!2sdz"  
+      width="100%" 
+      height="400" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+    </footer>
+    <div class="fullscreen-overlay" id="fullscreenViewer">
+  <img id="fullscreenImage" src="" alt="Zoomed Image" />
+</div>
+  </body>
+</html>

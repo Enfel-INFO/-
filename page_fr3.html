@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Panneau de contrôle</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+  <!-- Barre de navigation -->
+  <div class="container">
+    <nav class="nav">
+      <h1>📦 Panneau de contrôle des produits</h1>
+      <ul>
+        <li><a href="page1.html"> 🏠 Retour à la boutique</a></li>
+        <li class="lang-menu">
+          <a href="#">🌐 Langue</a>
+          <ul class="dropdown">
+            <li><a href="page_ar3.html">العربية</a></li>
+            <li><a href="page3.html">English</a></li>
+            <li><a href="page_fr3.html">Français</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Ajouter un nouveau produit -->
+    <section>
+      <h2>➕ Ajouter un nouveau produit</h2>
+      <input id="name" placeholder="Nom du produit">
+      <input id="desc" placeholder="Description du produit">
+      <input id="image" placeholder="Lien de l'image du produit">
+      <input id="price" placeholder="Prix (DZ)">
+      <button onclick="addProduct()">Ajouter</button>
+    </section>
+
+    <!-- Afficher la liste des produits -->
+    <section>
+      <h2>📋 Produits ajoutés</h2>
+      <div id="product-list"></div>
+    </section>
+
+    <!-- Afficher les commandes -->
+    <section>
+      <h2>📨 Commandes</h2>
+      <div id="orders"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_PRODUCTS = "Product"; // Clé de stockage des produits
+    const STORAGE_ORDERS   = "Order";   // Clé de stockage des commandes
+
+    // 🟢 Ajouter un nouveau produit et le stocker dans localStorage
+    function addProduct() {
+      let name  = document.getElementById("name").value;
+      let desc  = document.getElementById("desc").value;
+      let image = document.getElementById("image").value;
+      let price = parseInt(document.getElementById("price").value) || 100;
+
+      let products = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS)) || [];
+      products.push({ name, desc, image, price });
+
+      localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+      renderProducts(); // Rafraîchir la liste
+    }
+
+    // 🟢 Afficher les produits avec bouton supprimer
+    const productList = document.getElementById("product-list");
+
+    function renderProducts() {
+      productList.innerHTML = ""; 
+      let products = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS)) || [];
+
+      products.forEach((p, index) => {
+        productList.innerHTML += `
+          <div class="product">
+            <p>✅ ${p.name} — ${p.price} DZ</p>
+            <button onclick="deleteProduct(${index})">❌ Supprimer le produit</button>
+          </div>
+        `;
+      });
+    }
+
+    // 🟢 Supprimer un produit
+    function deleteProduct(index) {
+      if (confirm("⚠️ Êtes-vous sûr de vouloir supprimer ce produit ?")) {
+        let products = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS)) || [];
+        products.splice(index, 1); 
+        localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+        renderProducts(); 
+      }
+    }
+
+    // 🟢 Afficher les commandes
+    const orderList = document.getElementById("orders");
+    let orders = JSON.parse(localStorage.getItem(STORAGE_ORDERS)) || [];
+
+    function renderOrders() {
+      orderList.innerHTML = "";
+      orders.forEach((o, index) => {
+        let itemsHtml = o.items.map(i => 
+          `<li>${i.name} — ${i.qty} × ${i.price} DZ</li>`
+        ).join("");
+
+        let total = o.items.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+        orderList.innerHTML += `
+          <div class="product">
+            <h3>👤 ${o.buyer.name}</h3>
+            <p>📞 ${o.buyer.phone}</p>
+            <p>📍 ${o.buyer.address}</p>
+            <ul>${itemsHtml}</ul>
+            <p>💵 Total : ${total} DZ</p>
+            <p>🕒 ${o.date}</p>
+            <button onclick="deleteOrder(${index})">❌ Supprimer la commande</button>
+          </div>
+        `;
+      });
+    }
+
+    // 🟢 Supprimer une commande
+    function deleteOrder(index) {
+      orders.splice(index, 1);
+      localStorage.setItem(STORAGE_ORDERS, JSON.stringify(orders));
+      renderOrders();
+    }
+
+    // Afficher les produits et commandes au chargement de la page
+    renderProducts();
+    renderOrders();
+  </script>
+</body>
+</html>

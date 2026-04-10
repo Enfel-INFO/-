@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>لوحة التحكم</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+  <!-- شريط التنقل -->
+  <div class="container">
+    <nav class="nav">
+      <h1>📦 لوحة تحكم المنتجات</h1>
+      <ul>
+        <li><a href="page1.html"> 🏠 الرجوع للمتجر</a></li>
+        <li class="lang-menu">
+          <a href="#">🌐 اللغة</a>
+          <ul class="dropdown">
+            <li><a href="page_ar3.html">العربية</a></li>
+            <li><a href="page3.html">الإنجليزية</a></li>
+            <li><a href="page_fr3.html">الفرنسية</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <!-- إضافة منتج جديد -->
+    <section>
+      <h2>➕ إضافة منتج جديد</h2>
+      <input id="name" placeholder="اسم المنتج">
+      <input id="desc" placeholder="وصف المنتج">
+      <input id="image" placeholder="رابط صورة المنتج">
+      <input id="price" placeholder="السعر (دج)">
+      <button onclick="addProduct()">➕ إضافة</button>
+    </section>
+
+    <!-- عرض قائمة المنتجات -->
+    <section>
+      <h2>📋 المنتجات المضافة</h2>
+      <div id="product-list"></div>
+    </section>
+
+    <!-- عرض الطلبات -->
+    <section>
+      <h2>📨 الطلبات</h2>
+      <div id="orders"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_PRODUCTS = "Product"; // مفتاح تخزين المنتجات
+    const STORAGE_ORDERS   = "Order";   // مفتاح تخزين الطلبات
+
+    // 🟢 إضافة منتج جديد وتخزينه في localStorage
+    function addProduct() {
+      let name  = document.getElementById("name").value;
+      let desc  = document.getElementById("desc").value;
+      let image = document.getElementById("image").value;
+      let price = parseInt(document.getElementById("price").value) || 100;
+
+      let products = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS)) || [];
+      products.push({ name, desc, image, price });
+
+      localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+      renderProducts(); // تحديث القائمة مباشرة
+    }
+
+    // 🟢 عرض المنتجات مع زر الحذف
+    const productList = document.getElementById("product-list");
+
+    function renderProducts() {
+      productList.innerHTML = ""; // إفراغ القائمة قبل إعادة ملئها
+      let products = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS)) || [];
+
+      products.forEach((p, index) => {
+        productList.innerHTML += `
+          <div class="product">
+            <p>✅ ${p.name} — ${p.price} دج</p>
+            <button onclick="deleteProduct(${index})">❌ حذف المنتج</button>
+          </div>
+        `;
+      });
+    }
+
+    // 🟢 حذف منتج معين
+    function deleteProduct(index) {
+      if (confirm("⚠️ هل أنت متأكد أنك تريد حذف هذا المنتج؟")) {
+        let products = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS)) || [];
+        products.splice(index, 1); // حذف منتج واحد حسب الفهرس
+        localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+        renderProducts(); // إعادة عرض القائمة
+      }
+    }
+
+    // 🟢 عرض الطلبات
+    const orderList = document.getElementById("orders");
+    let orders = JSON.parse(localStorage.getItem(STORAGE_ORDERS)) || [];
+
+    function renderOrders() {
+      orderList.innerHTML = "";
+      orders.forEach((o, index) => {
+        let itemsHtml = o.items.map(i => 
+          `<li>${i.name} — ${i.qty} × ${i.price} دج</li>`
+        ).join("");
+
+        let total = o.items.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+        orderList.innerHTML += `
+          <div class="product">
+            <h3>👤 ${o.buyer.name}</h3>
+            <p>📞 ${o.buyer.phone}</p>
+            <p>📍 ${o.buyer.address}</p>
+            <ul>${itemsHtml}</ul>
+            <p>💵 المجموع : ${total} دج</p>
+            <p>🕒 ${o.date}</p>
+            <button onclick="deleteOrder(${index})">❌ حذف الطلب</button>
+          </div>
+        `;
+      });
+    }
+
+    // 🟢 حذف طلب
+    function deleteOrder(index) {
+      orders.splice(index, 1);
+      localStorage.setItem(STORAGE_ORDERS, JSON.stringify(orders));
+      renderOrders();
+    }
+
+    // تشغيل عرض المنتجات والطلبات عند تحميل الصفحة
+    renderProducts();
+    renderOrders();
+  </script>
+</body>
+</html>

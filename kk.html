@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>inMyH</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#ui {
+    position: relative;
+    width: 90vmin;
+    height: 90vmin;
+    animation: heartbeat 2.5s infinite ease-in-out;
+}
+
+@keyframes heartbeat {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.love_word {
+    position: absolute;
+    font-size: 2.5vmin;
+    color: #ea80b0;
+    white-space: nowrap;
+    font-family: Arial, sans-serif;
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #ea80b0,
+        0 0 30px #ea80b0;
+}
+
+.center_text {
+    position: absolute;
+    font-size: 6vmin;
+    color: #ea80b0;
+    font-weight: bold;
+    text-align: center;
+    top: 50%;
+    left: 50%;
+    transform: translate(-25%, -50%);
+    text-shadow:
+        0 0 15px #fff,
+        0 0 30px #ea80b0,
+        0 0 45px #ea80b0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="ui">
+    <div class="center_text" id="centerText">RE for ever</div>
+</div>
+
+<script>
+var ui = document.getElementById("ui");
+var text = "I love you enfal";
+var points = 80;
+var spans = [];
+var offset = 0;
+var centerText = document.getElementById("centerText");
+
+for (var i = 0; i < points; i++) {
+    var span = document.createElement("span");
+    span.className = "love_word";
+    span.innerHTML = text;
+    ui.appendChild(span);
+    spans.push(span);
+}
+
+function animate() {
+    offset += 0.002;
+
+    var uiWidth = ui.clientWidth;
+    var uiHeight = ui.clientHeight;
+    var scale = Math.min(uiWidth, uiHeight) / 45;
+
+    var centerX = uiWidth / 2;
+    var centerY = uiHeight / 2 - scale;
+    centerText.style.left = centerX + "px";
+    centerText.style.top = centerY + "px";
+
+    for (var i = 0; i < points; i++) {
+        var t = ((i / points) * Math.PI * 2 + offset) % (Math.PI * 2);
+        var x = scale * 16 * Math.pow(Math.sin(t), 3);
+        var y = -scale * (
+            13 * Math.cos(t)
+            - 5 * Math.cos(2 * t)
+            - 2 * Math.cos(3 * t)
+            - Math.cos(4 * t)
+        );
+
+        spans[i].style.left = (centerX + x) + "px";
+        spans[i].style.top  = (centerY + y) + "px";
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>

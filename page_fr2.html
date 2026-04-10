@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>🛒 Panier</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+     <div class="container">
+      <nav class="nav">
+        <h1>🛒 Panier</h1>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <ul>
+          <li><a href="page_fr1.html"> 🏠 Retour à la boutique</a></li>
+
+          <li class="lang-menu">
+            <a href="#">🌐 Langue</a>
+            <ul class="dropdown">
+              <li>
+                <a href="page_ar2.html" onclick="changeLanguage('ar')"
+                  >العربية</a>
+              </li>
+              <li>
+                <a href="page2.html" onclick="changeLanguage('en')"
+                  >English</a>
+              </li>
+              <li>
+                <a href="page_fr2.html" onclick="changeLanguage('fr')"
+                  >Français</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+  <div  class="top">
+    <section>
+      <div id="cart-items"></div>
+      <h1>💵 Total : <span id="total">0</span> DZ</h1>
+    </section>
+
+    <section id="checkout-section" style="display:none;">
+      <h2>📝 Informations de l’acheteur</h2>
+      <form id="checkout-form">
+        <input type="text" id="buyer-name" placeholder="👤 Nom complet" required><br><br>
+        <input type="text" id="buyer-phone" placeholder="📞 Numéro de téléphone" required><br><br>
+        <input type="text" id="buyer-address" placeholder="📍 Adresse" required><br><br>
+        <button type="submit">✅ Confirmation de la commande</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_CART   = "Cart";
+    const STORAGE_ORDERS = "Order";
+
+    let cart = JSON.parse(localStorage.getItem(STORAGE_CART)) || [];
+    const cartContainer = document.getElementById("cart-items");
+    const totalSpan = document.getElementById("total");
+    const checkoutSection = document.getElementById("checkout-section");
+
+    // Afficher le contenu du panier
+    function renderCart() {
+      cartContainer.innerHTML = "";
+      let total = 0;
+      cart.forEach((item, index) => {
+        let subtotal = item.price * item.qty;
+        total += subtotal;
+        cartContainer.innerHTML += `
+          <div class="product" style="margin-top:20px;" >
+            <h3>${item.name}</h3>
+            <p>Quantité : ${item.qty} - Prix unitaire : ${item.price} DZ</p>
+            <p>Sous-total : ${subtotal} DZ</p>
+            <button onclick="removeItem(${index})">❌ Supprimer</button>
+          </div>
+        `;
+      });
+      totalSpan.innerText = total;
+
+      // Afficher le formulaire uniquement si le panier contient des produits
+      checkoutSection.style.display = cart.length > 0 ? "block" : "none";
+    }
+
+    // Supprimer un produit
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem(STORAGE_CART, JSON.stringify(cart));
+      renderCart();
+    }
+
+    // Validation de la commande
+    document.getElementById("checkout-form").addEventListener("submit", function(e) {
+      e.preventDefault(); // 🚀 Empêcher le rechargement avant l’enregistrement
+
+      if (cart.length === 0) {
+        alert("⚠️ Le panier est vide");
+        return;
+      }
+
+      let name = document.getElementById("buyer-name").value;
+      let phone = document.getElementById("buyer-phone").value;
+      let address = document.getElementById("buyer-address").value;
+
+      let orders = JSON.parse(localStorage.getItem(STORAGE_ORDERS)) || [];
+      orders.push({
+        buyer: { name, phone, address },
+        items: cart,
+        date: new Date().toLocaleString()
+      });
+
+      // Sauvegarder la commande
+      localStorage.setItem(STORAGE_ORDERS, JSON.stringify(orders));
+
+      // Vider le panier
+      localStorage.removeItem(STORAGE_CART);
+
+      alert("✅ Commande confirmée avec succès !");
+      window.location.href = "page1.html";
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>

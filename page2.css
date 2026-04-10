@@ -1,0 +1,658 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f2f4f8;
+  font-family: sans-serif;
+  padding-top: 50px; /* نفس ارتفاع الشريط */
+}
+
+.container {
+  width: 100%;
+  background-color: #06923e;
+  position: fixed; 
+  top: 0;
+  left: 0;
+  padding: 0px;
+  z-index: 1000;   /* فوق كل العناصر */
+  height: 70px;    /* ارتفاع ثابت للشريط */
+  display: flex;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  width: 100%;
+
+  position: relative;
+}
+
+.nav ul {
+  display: flex;
+
+  justify-content: center;
+}
+
+.nav ul li {
+  list-style: none;
+  padding: 30px;
+}
+
+.nav ul li a {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.nav ul li a:hover {
+  text-decoration: underline;
+  color: #d3eccd;
+  transform: translateY(-5px);
+}
+
+.logo {
+  border-radius: 12px;
+  width: 20vw;
+  height: 14vh;
+}
+
+span {
+  color: #cc7c61;
+}
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  color: white;
+
+  cursor: pointer;
+}
+/* تنسيق قائمة اللغة */
+.lang-menu {
+  position: relative;
+}
+
+.lang-menu .dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: hsl(127, 47%, 53%);
+  border-radius: 8px;
+  list-style: none;
+  padding: 5px 0;
+  min-width: 120px;
+  z-index: 999;
+}
+
+.lang-menu .dropdown li {
+  padding: 5px 15px;
+}
+
+.lang-menu .dropdown li a {
+  color: white;
+  text-decoration: none;
+  display: block;
+}
+
+.lang-menu .dropdown li a:hover {
+  background: #0c7a35;
+}
+
+/* عند المرور بالفأرة تظهر القائمة */
+.lang-menu:hover .dropdown {
+  display: block;
+}
+
+
+/* تصميم الهاتف */
+@media (max-width: 768px) {
+  .nav {
+    width: 100%; /* عشان المساحة كاملة في الهاتف */
+    padding: 0 10px;
+  }
+  .nav ul {
+    display: none;
+    flex-direction: column;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    background: hsl(127, 47%, 53%);
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 150px;
+    padding: 10px;
+    z-index: 999; /* فوق المحتوى */
+  }
+
+  .nav ul.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+  }
+.logo {
+   max-width: 150px;   /* أقصى عرض */
+  max-height: 150px;  /* أقصى ارتفاع */
+  height: auto;       /* يحافظ على النسبة */
+  width: auto;    
+  margin-right: auto;
+}
+
+  .sociel img {
+  width: 5%;
+  margin-left: 2%;
+  transition: transform 0.3s ease;
+}
+}
+
+
+
+.content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4% 5%;
+  background-color: #aeea94;
+  padding: 50px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.content .text {
+  font-family: "Playpen Sans Arabic", cursive;
+  width: 50%;
+  line-height: 55px;
+  color: #4a794e;
+}
+.content .text p {
+  font-size: 25px;
+  color: #4b4b4b;
+}
+
+.content .img {
+  width: 45%;
+  text-align: center;
+}
+
+.content .img img {
+  width: 100%;
+  clip-path: polygon(100% 0%, 75% 50%, 100% 100%, 25% 100%, 0% 50%, 25% 0%);
+
+  max-width: 410px;
+}
+
+h1 {
+  font-size: 55px;
+}
+
+h4 {
+  color: #4b4b4b;
+  font-family: "Playpen Sans Arabic", cursive;
+  font-size: 25px;
+}
+.typewriter {
+  font-size: 50px;
+  color: #4a794e;
+  overflow: hidden;
+  border-left: 2px solid #4a794e;
+  white-space: nowrap;
+  width: 0;
+  direction: rtl;
+  animation: typing 8s steps(10) forwards, blink 0.7s step-end infinite;
+  animation-delay: 0s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* كتابة النص */
+@keyframes typing {
+  0% {
+    width: 0;
+  }
+  50% {
+    width: 10ch;
+  }
+  100% {
+    width: 0;
+  }
+}
+
+/* وميض المؤشر */
+@keyframes blink {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #4a794e;
+  }
+}
+
+p {
+  font-size: 20px;
+}
+
+.sociel img:hover {
+  transform: translateY(-5px);
+}
+
+.sociel img {
+  width: 10%;
+  margin-left: 2%;
+  transition: transform 0.3s ease;
+}
+
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 4% 5%;
+  background-color: #aeea94;
+  padding: 10px;
+  border-radius: 8px;
+  gap: 40px;
+}
+
+.about .img {
+  width: 45%;
+  text-align: center;
+}
+
+.about .img img {
+  width: 100%;
+  max-width: 420px;
+}
+
+.about .me {
+  width: 50%;
+  font-family: sans-serif;
+  text-align: center;
+}
+
+.about .me h2 {
+  font-size: 90px;
+  margin-bottom: 15px;
+  color: #4a794e;
+  font-family: "Playpen Sans Arabic", cursive;
+}
+
+.me ul {
+  list-style: none; /* إزالة النقاط العادية */
+  direction: rtl;
+  text-align: right;
+  font-size: 18px;
+  padding-right: 0;
+}
+
+.me ul li {
+  margin-bottom: 15px;
+}
+
+.me ul li i {
+  color: #06923e; /* لون الأيقونة */
+  margin-left: 8px;
+}
+
+.me ul li strong {
+  color: #06923e;
+}
+
+.skill {
+  background-color: #aeea94;
+  margin: 4% 5%;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.centertext {
+  text-align: center;
+  color: #4a794e;
+  font-family: "Playpen Sans Arabic", cursive;
+  font-size: 80px;
+}
+
+.box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 5px;
+}
+
+.cart {
+   width: 280px;
+  
+  background-color: #ceffd2;
+  border-radius: 20px;
+  padding: 0px;
+  text-align: center;
+  transition: opacity 10s ease;
+}
+
+.cart:hover {
+  transform: translateY(-10px);
+}
+
+.cart img {
+  width: 20%;
+}
+
+.cart h5 {
+  font-size: 28px;
+  color: #cc7c61;
+}
+
+.cart pre {
+  font-size: 20px;
+  font-weight:600;
+  color: #041641;
+  white-space: pre-wrap;
+}
+
+/* ✅ Media Queries */
+@media (max-width: 1024px) {
+  .nav {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .content {
+    flex-direction: column;
+    padding: 40px;
+  }
+
+  .content .text,
+  .content .img {
+    width: 100%;
+    text-align: center;
+    
+  }
+
+  .about {
+    flex-direction: column;
+    padding: 40px;
+  }
+
+  .about .img,
+  .about .me {
+    width: 100%;
+    text-align: center;
+  }
+
+  .centertext {
+    font-size: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .logo {
+    width: 10vw;
+    height: 7vh;
+  }
+
+  .nav ul li {
+    padding: 15px;
+  }
+
+  .typewriter {
+    font-size: 28px; /* أو حجم يناسب الهاتف */
+    text-align: center;
+  }
+
+  h4,
+  p {
+    font-size: 16px;
+  }
+
+  .content,
+  .about,
+  .skill {
+    padding: 30px;
+  }
+
+  .centertext {
+    font-size: 45px;
+  }
+
+  .cart {
+    width: 90%;
+  }
+
+  .sociel img {
+    width: 12%;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav ul {
+    flex-direction: column;
+  }
+
+  .nav ul li {
+    padding: 10px 0;
+  }
+
+  .content .text,
+  .about .me {
+    font-size: 14px;
+  }
+
+  .cart h5 {
+    font-size: 20px;
+  }
+
+  .cart pre {
+    font-size: 16px;
+  }
+
+  .centertext {
+    font-size: 35px;
+  }
+}
+.portfolio-section {
+  margin-left: 5%;
+  margin-right: 5%;
+  border-radius: 12px;
+  background-color: #aeea94;
+  padding: 10px ;
+  text-align: center;
+}
+
+.portfolio-title {
+  font-family: "Playpen Sans Arabic", cursive;
+  font-size: 4rem;
+  margin-bottom: 10px;
+  color: #4a794e;
+  position: relative;
+  display: inline-block;
+}
+
+.portfolio-title::after {
+  content: "";
+  display: block;
+  height: 3px;
+  width: 60px;
+  background-color: #f54291;
+  margin: 10px auto 0;
+  border-radius: 10px;
+}
+
+.portfolio-subtitle {
+  font-size: 1.5rem;
+  margin-bottom: 40px;
+  color: #666;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.portfolio-item {
+  height: 155px; /* 👈 تأكد من تحديد ارتفاع ثابت للكرت */
+  overflow: hidden; /* لإخفاء أي تجاوز للصورة */
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.portfolio-item:hover {
+  transform: translateY(-5px);
+}
+
+.portfolio-item img {
+  height: 155px; /* 👈 حددنا الارتفاع هنا بدل الكارد */
+
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+.hidden {
+  display: none;
+}
+
+#showMoreBtn {
+  margin-top: 30px;
+  padding: 10px 20px;
+  font-size: 18px;
+  background-color: #58b16e;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+#showLessBtn {
+  margin-top: 30px;
+  padding: 10px 20px;
+  font-size: 18px;
+  background-color: #58b16e;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.contact-section {
+  margin-bottom: 4%;
+  margin-top: 4%;
+  margin-left: 5%;
+  margin-right: 5%;
+  border-radius: 12px;
+  background-color: #aeea94;
+  color: #fff;
+  padding: 10px ;
+  text-align: center;
+}
+
+.contact-section .contain {
+  max-width: 600px;
+  margin: auto;
+}
+
+.contact-section h2 {
+  font-size: 50px;
+  font-family: "Playpen Sans Arabic", cursive;
+  color: #4a794e;
+  margin-bottom: 15px;
+}
+
+.contact-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-section input,
+.contact-section textarea {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.contact-section textarea {
+  height: 120px;
+  resize: none;
+}
+
+.contact-section button {
+  background-color: #b34d4d;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact-section button:hover {
+  background-color: #d05c5c;
+}
+
+.contact-info {
+ margin-top: 0px;
+  font-size: 16px;
+}
+.contact-info p {
+  color: #111827;
+}
+.social-links a {
+  display: inline-block;
+  margin: 10px;
+  color: #bc4040;
+  text-decoration: none;
+}
+
+.social-links a:hover {
+  text-decoration: underline;
+}
+.fullscreen-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  display: none;
+}
+.fullscreen-overlay img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #000;
+  cursor: zoom-out;
+}
+@keyframes bounceIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

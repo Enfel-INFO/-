@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>🛒 السلة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🛒 السلة</h1>
+    <nav>
+      <a href="index.html">🏠 العودة للمتجر</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <div id="cart-items"></div>
+      <h3>💵 المجموع: <span id="total">0</span> دج</h3>
+    </section>
+
+    <section id="checkout-section" style="display:none;">
+      <h2>📝 معلومات المشتري</h2>
+      <form id="checkout-form">
+        <input type="text" id="buyer-name" placeholder="👤 الاسم الكامل" required><br><br>
+        <input type="text" id="buyer-phone" placeholder="📞 رقم الهاتف" required><br><br>
+        <input type="text" id="buyer-address" placeholder="📍 العنوان" required><br><br>
+        <button type="submit">✅ تأكيد الطلب</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_CART   = "myCart";
+    const STORAGE_ORDERS = "myOrders";
+
+    let cart = JSON.parse(localStorage.getItem(STORAGE_CART)) || [];
+    const cartContainer = document.getElementById("cart-items");
+    const totalSpan = document.getElementById("total");
+    const checkoutSection = document.getElementById("checkout-section");
+
+    // عرض محتوى السلة
+    function renderCart() {
+      cartContainer.innerHTML = "";
+      let total = 0;
+      cart.forEach((item, index) => {
+        let subtotal = item.price * item.qty;
+        total += subtotal;
+        cartContainer.innerHTML += `
+          <div class="product">
+            <h3>${item.name}</h3>
+            <p>الكمية: ${item.qty} — السعر: ${item.price} دج</p>
+            <p>المجموع: ${subtotal} دج</p>
+            <button onclick="removeItem(${index})">❌ حذف</button>
+          </div>
+        `;
+      });
+      totalSpan.innerText = total;
+
+      // إظهار نموذج المشتري فقط إذا السلة فيها منتجات
+      checkoutSection.style.display = cart.length > 0 ? "block" : "none";
+    }
+
+    // حذف منتج من السلة
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem(STORAGE_CART, JSON.stringify(cart));
+      renderCart();
+    }
+
+    // عند إتمام الطلب
+    document.getElementById("checkout-form").addEventListener("submit", function(e) {
+      e.preventDefault(); // 🚀 منع تحديث الصفحة قبل التخزين
+
+      if (cart.length === 0) {
+        alert("⚠️ السلة فارغة");
+        return;
+      }
+
+      let name = document.getElementById("buyer-name").value;
+      let phone = document.getElementById("buyer-phone").value;
+      let address = document.getElementById("buyer-address").value;
+
+      let orders = JSON.parse(localStorage.getItem(STORAGE_ORDERS)) || [];
+      orders.push({
+        buyer: { name, phone, address },
+        items: cart,
+        date: new Date().toLocaleString()
+      });
+
+      // حفظ الطلبات
+      localStorage.setItem(STORAGE_ORDERS, JSON.stringify(orders));
+
+      // تفريغ السلة
+      localStorage.removeItem(STORAGE_CART);
+
+      alert("✅ تم تأكيد الطلب بنجاح!");
+      window.location.href = "index.html";
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>
